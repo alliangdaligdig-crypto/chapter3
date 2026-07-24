@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software Quiz Game</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      width: 400px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    #next {
+      background: #2196F3;
+    }
+
+    #result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>💻 Software Quiz</h1>
+    <h2 id="question"></h2>
+    <div id="choices"></div>
+    <button id="next" onclick="nextQuestion()">Next</button>
+    <p id="score">Score: 0</p>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const quiz = [
+      {
+        q: "What is software?",
+        a: [
+          "A physical computer part",
+          "A set of programs and instructions",
+          "A keyboard",
+          "A monitor"
+        ],
+        correct: 1
+      },
+      {
+        q: "Which of these is an operating system?",
+        a: ["Microsoft Word", "Windows", "Google Chrome", "Adobe Photoshop"],
+        correct: 1
+      },
+      {
+        q: "Which software is mainly used for creating presentations?",
+        a: ["PowerPoint", "Excel", "Paint", "Notepad"],
+        correct: 0
+      },
+      {
+        q: "Which software is used to browse websites?",
+        a: ["Chrome", "Photoshop", "Calculator", "VLC"],
+        correct: 0
+      },
+      {
+        q: "Which software helps protect a computer from viruses?",
+        a: ["Media Player", "Antivirus", "Paint", "WordPad"],
+        correct: 1
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      document.getElementById("result").textContent = "";
+      document.getElementById("question").textContent = quiz[current].q;
+
+      const choices = document.getElementById("choices");
+      choices.innerHTML = "";
+
+      quiz[current].a.forEach((choice, index) => {
+        let btn = document.createElement("button");
+        btn.textContent = choice;
+        btn.onclick = () => checkAnswer(index);
+        choices.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(index) {
+      let buttons = document.querySelectorAll("#choices button");
+      buttons.forEach(b => b.disabled = true);
+
+      if (index === quiz[current].correct) {
+        score++;
+        document.getElementById("result").textContent = "✅ Correct!";
+        buttons[index].style.background = "green";
+      } else {
+        document.getElementById("result").textContent = "❌ Wrong!";
+        buttons[index].style.background = "red";
+        buttons[quiz[current].correct].style.background = "green";
+      }
+
+      document.getElementById("score").textContent = "Score: " + score;
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < quiz.length) {
+        loadQuestion();
+      } else {
+        document.querySelector(".container").innerHTML = `
+          <h1>🎉 Game Over!</h1>
+          <h2>Your Score: ${score}/${quiz.length}</h2>
+          <button onclick="location.reload()">Play Again</button>
+        `;
+      }
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
